@@ -106,3 +106,5 @@ Here is a structure for your short report.
   - **Solution:** Overcame this by stepping back to build a simpler "To-Do List" application first. This, combined with watching several tutorial videos, helped solidify the core concepts before applying them to this more complex project.
 - **Challenge:** Implementing the "create order" logic, which required coordinating data from multiple tables (users, food, orders).
   - **Solution:** Leveraged TypeORM's repository pattern and relationships. The service method was designed to first validate all incoming `foodId`s, then construct the `OrderItem` entities, and finally create the parent `Order` entity with `cascade: true` to save the entire object graph in a single transaction.
+
+---
