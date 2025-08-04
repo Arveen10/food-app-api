@@ -21,78 +21,81 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+### `README.md` (Setup Instructions)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+# Food Ordering App API
 
-## Project setup
+This is the backend API for a simple food ordering application, built with NestJS and deployed using Docker.
 
-```bash
-$ npm install
-```
+## Features
+- User Authentication (Sign-up, Sign-in) with JWT
+- Protected endpoints for all features
+- List and search for restaurants
+- List and search for food items within a restaurant
+- Place multi-item orders
 
-## Compile and run the project
+## Prerequisites
+- Docker
+- Node.js
+- Postman
 
-```bash
-# development
-$ npm run start
+## 🚀 Running with Docker (Recommended)
 
-# watch mode
-$ npm run start:dev
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/your-repo-name.git
+    cd your-repo-name
+    ```
 
-# production mode
-$ npm run start:prod
-```
+2.  **Create the environment file:**
+    Create a `.env` file in the root directory by copying the example file:
+    ```bash
+    cp .env.example .env
+    ```
+    Now, open the `.env` file and fill in your chosen `POSTGRES_PASSWORD` and a unique `JWT_SECRET`.
 
-## Run tests
+3.  **Build and run the containers:**
+    ```bash
+    docker-compose up --build
+    ```
+    The API will be running at `http://localhost:3000`.
 
-```bash
-# unit tests
-$ npm run test
+4.  **Stop the application:**
+    ```bash
+    docker-compose down -v
+    ````
 
-# e2e tests
-$ npm run test:e2e
+---
 
-# test coverage
-$ npm run test:cov
-```
+## 2. Documentation Report
 
-## Deployment
+Here is a structure for your short report.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+### **Food Ordering API: Project Report**
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+**1. Architecture and Components**
+   - **Framework:** NestJS (TypeScript) - Chosen for its modular architecture, dependency injection system, and excellent support for building scalable and maintainable server-side applications.
+   - **Database:** PostgreSQL - A open-source object-relational database system known for its reliability and data integrity.
+   - **Authentication:** JSON Web Tokens (JWT) using Passport.js (`passport-jwt` strategy). This provides a stateless, secure method for authenticating users and protecting API endpoints.
+   - **Containerization:** Docker and Docker Compose - Used to create a consistent, isolated, and portable environment for both the NestJS application and the PostgreSQL database, simplifying setup and deployment.
+   - **Key Modules:**
+     - `AuthModule`: Handles user registration, login, and JWT strategy.
+     - `RestaurantsModule`: Manages CRUD and search operations for restaurants.
+     - `FoodModule`: Manages food items, linked to specific restaurants.
+     - `OrdersModule`: Handles the logic for creating orders, linking users, food items, and calculating totals.
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+**2. Results and Observations**
+   - The final application successfully meets all backend requirements.
+   - All API endpoints are fully functional and protected by JWT authentication.
+   - The modular architecture of NestJS made it straightforward to separate concerns (e.g., auth, restaurants, orders), making the codebase clean and easy to navigate.
+   - Using TypeORM simplified database interactions and allowed for clear entity definitions and relationships (e.g., Many-to-One, One-to-Many).
+   - Docker Compose proved highly effective in managing the multi-service environment, ensuring the API and database could communicate seamlessly.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+**3. Challenges Faced and Solutions Implemented**
+   - **Challenge:** Learning NestJS as a new framework. The concepts of decorators (e.g., `@Injectable()`, `@Controller()`), the specific roles of services and modules, and the dependency injection system were initially difficult to grasp.
+     - **Solution:** Overcame this by stepping back to build a simpler "To-Do List" application first. This, combined with watching several tutorial videos, helped solidify the core concepts before applying them to this more complex project.
+   - **Challenge:** Implementing the "create order" logic, which required coordinating data from multiple tables (users, food, orders).
+     - **Solution:** Leveraged TypeORM's repository pattern and relationships. The service method was designed to first validate all incoming `foodId`s, then construct the `OrderItem` entities, and finally create the parent `Order` entity with `cascade: true` to save the entire object graph in a single transaction.
 
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+---
+````

@@ -1,11 +1,10 @@
-# Specifies the Docker Compose file format version.
 version: '3.8'
 
 # Defines the services (containers) that make up your application.
 services:
   # The PostgreSQL database service.
   postgres:
-    image: postgres:14-alpine # Use the official PostgreSQL 14 image.
+    image: postgres:14-alpine
     container_name: food_app_db
     restart: always # Always restart the container if it stops.
     env_file:
@@ -28,4 +27,4 @@ services:
 
 # Defines the volumes used by the services.
 volumes:
-  postgres_data: # Creates a named volume to persist PostgreSQL data.
+  postgres_data:
