@@ -28,6 +28,7 @@
 This is the backend API for a simple food ordering application, built with NestJS and deployed using Docker.
 
 ## Features
+
 - User Authentication (Sign-up, Sign-in) with JWT
 - Protected endpoints for all features
 - List and search for restaurants
@@ -35,6 +36,7 @@ This is the backend API for a simple food ordering application, built with NestJ
 - Place multi-item orders
 
 ## Prerequisites
+
 - Docker
 - Node.js
 - Postman
@@ -42,28 +44,33 @@ This is the backend API for a simple food ordering application, built with NestJ
 ## 🚀 Running with Docker (Recommended)
 
 1.  **Clone the repository:**
+
     ```bash
-    git clone https://github.com/your-username/your-repo-name.git
-    cd your-repo-name
+    git clone https://github.com/Arveen10/food-app-api
+    cd food-app-api
     ```
 
 2.  **Create the environment file:**
     Create a `.env` file in the root directory by copying the example file:
+
     ```bash
     cp .env.example .env
     ```
+
     Now, open the `.env` file and fill in your chosen `POSTGRES_PASSWORD` and a unique `JWT_SECRET`.
 
 3.  **Build and run the containers:**
+
     ```bash
     docker-compose up --build
     ```
+
     The API will be running at `http://localhost:3000`.
 
 4.  **Stop the application:**
     ```bash
     docker-compose down -v
-    ````
+    ```
 
 ---
 
@@ -74,28 +81,28 @@ Here is a structure for your short report.
 ### **Food Ordering API: Project Report**
 
 **1. Architecture and Components**
-   - **Framework:** NestJS (TypeScript) - Chosen for its modular architecture, dependency injection system, and excellent support for building scalable and maintainable server-side applications.
-   - **Database:** PostgreSQL - A open-source object-relational database system known for its reliability and data integrity.
-   - **Authentication:** JSON Web Tokens (JWT) using Passport.js (`passport-jwt` strategy). This provides a stateless, secure method for authenticating users and protecting API endpoints.
-   - **Containerization:** Docker and Docker Compose - Used to create a consistent, isolated, and portable environment for both the NestJS application and the PostgreSQL database, simplifying setup and deployment.
-   - **Key Modules:**
-     - `AuthModule`: Handles user registration, login, and JWT strategy.
-     - `RestaurantsModule`: Manages CRUD and search operations for restaurants.
-     - `FoodModule`: Manages food items, linked to specific restaurants.
-     - `OrdersModule`: Handles the logic for creating orders, linking users, food items, and calculating totals.
+
+- **Framework:** NestJS (TypeScript) - Chosen for its modular architecture, dependency injection system, and excellent support for building scalable and maintainable server-side applications.
+- **Database:** PostgreSQL - A open-source object-relational database system known for its reliability and data integrity.
+- **Authentication:** JSON Web Tokens (JWT) using Passport.js (`passport-jwt` strategy). This provides a stateless, secure method for authenticating users and protecting API endpoints.
+- **Containerization:** Docker and Docker Compose - Used to create a consistent, isolated, and portable environment for both the NestJS application and the PostgreSQL database, simplifying setup and deployment.
+- **Key Modules:**
+  - `AuthModule`: Handles user registration, login, and JWT strategy.
+  - `RestaurantsModule`: Manages CRUD and search operations for restaurants.
+  - `FoodModule`: Manages food items, linked to specific restaurants.
+  - `OrdersModule`: Handles the logic for creating orders, linking users, food items, and calculating totals.
 
 **2. Results and Observations**
-   - The final application successfully meets all backend requirements.
-   - All API endpoints are fully functional and protected by JWT authentication.
-   - The modular architecture of NestJS made it straightforward to separate concerns (e.g., auth, restaurants, orders), making the codebase clean and easy to navigate.
-   - Using TypeORM simplified database interactions and allowed for clear entity definitions and relationships (e.g., Many-to-One, One-to-Many).
-   - Docker Compose proved highly effective in managing the multi-service environment, ensuring the API and database could communicate seamlessly.
+
+- The final application successfully meets all backend requirements.
+- All API endpoints are fully functional and protected by JWT authentication.
+- The modular architecture of NestJS made it straightforward to separate concerns (e.g., auth, restaurants, orders), making the codebase clean and easy to navigate.
+- Using TypeORM simplified database interactions and allowed for clear entity definitions and relationships (e.g., Many-to-One, One-to-Many).
+- Docker Compose proved highly effective in managing the multi-service environment, ensuring the API and database could communicate seamlessly.
 
 **3. Challenges Faced and Solutions Implemented**
-   - **Challenge:** Learning NestJS as a new framework. The concepts of decorators (e.g., `@Injectable()`, `@Controller()`), the specific roles of services and modules, and the dependency injection system were initially difficult to grasp.
-     - **Solution:** Overcame this by stepping back to build a simpler "To-Do List" application first. This, combined with watching several tutorial videos, helped solidify the core concepts before applying them to this more complex project.
-   - **Challenge:** Implementing the "create order" logic, which required coordinating data from multiple tables (users, food, orders).
-     - **Solution:** Leveraged TypeORM's repository pattern and relationships. The service method was designed to first validate all incoming `foodId`s, then construct the `OrderItem` entities, and finally create the parent `Order` entity with `cascade: true` to save the entire object graph in a single transaction.
 
----
-````
+- **Challenge:** Learning NestJS as a new framework. The concepts of decorators (e.g., `@Injectable()`, `@Controller()`), the specific roles of services and modules, and the dependency injection system were initially difficult to grasp.
+  - **Solution:** Overcame this by stepping back to build a simpler "To-Do List" application first. This, combined with watching several tutorial videos, helped solidify the core concepts before applying them to this more complex project.
+- **Challenge:** Implementing the "create order" logic, which required coordinating data from multiple tables (users, food, orders).
+  - **Solution:** Leveraged TypeORM's repository pattern and relationships. The service method was designed to first validate all incoming `foodId`s, then construct the `OrderItem` entities, and finally create the parent `Order` entity with `cascade: true` to save the entire object graph in a single transaction.
